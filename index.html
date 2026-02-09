@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Mutant Ferm
+    </title>
+    <link rel="icon" type="image/svg+xml" href="img/coin.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="custom-cursor"></div>
+    <header id="headerSPA"></header>
+    <script type="module">
+        import { renderHeader } from './moduls/Header.js';
+        document.getElementById('headerSPA').innerHTML = renderHeader();
+    </script>
+
+    <div class="wrapNavBtns flex">
+        <div class="wrapBtns flex">
+            <div class="nav-btn" onclick="switchToMainPage()" data-translate="Главная">Главная</div>
+            <div class="nav-btn" onclick="switchToFerm()" data-translate="Ферма">Ферма</div>
+            <div class="nav-btn" onclick="switchToShopPage()" data-translate="Магазин">Магазин</div>
+            <div class="nav-btn" onclick="switchToRulesPage()" data-translate="Об игре">Об игре</div>
+            <div class="nav-btn" onclick="switchToCouplesGame()" data-translate="Парочки">Парочки</div>
+            <div class="nav-btn" onclick="switchToRunner()" data-translate="Раннер">Раннер</div>
+        </div>
+        <div class="bonus"></div>
+    </div>
+    <script type="module">
+        import { renderGetBonus } from './moduls/GetBonus.js';
+        document.querySelector('.bonus').innerHTML = renderGetBonus();
+    </script>
+
+    <div id='IPage'></div>
+
+
+
+    <footer>
+
+    </footer>
+    <div class="wrapModalGetBonus">
+        <div class="modalGetBonus">
+            <span id="closeModalGetBonus">
+                X
+            </span>
+            <img src="img/arrow-down.gif" alt="">
+            <div class="wrapRunString">
+                <div class="runString" aria-label="Бегущая строка бонусов">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapModalAuth" id="wrapModalAuth">
+        <div class="modalAuth">
+            <span class="modalAuthClose" id="closeModalAuth">×</span>
+            <div class="modalAuthTabs">
+                <button type="button" class="modalAuthTab active" data-tab="login" data-translate="Войти">Войти</button>
+                <button type="button" class="modalAuthTab" data-tab="register" data-translate="Зарегистрироваться">Зарегистрироваться</button>
+            </div>
+            <form class="modalAuthForm" id="authFormLogin" data-action="login">
+                <input type="text" name="login" placeholder="Логин" data-translate-placeholder="Логин" autocomplete="username" required>
+                <input type="password" name="password" placeholder="Пароль" data-translate-placeholder="Пароль" autocomplete="current-password" required>
+                <p class="authError" id="authErrorLogin"></p>
+                <button type="submit" data-translate="Войти">Войти</button>
+            </form>
+            <form class="modalAuthForm" id="authFormRegister" data-action="register" style="display: none;">
+                <input type="text" name="login" placeholder="Логин (любой, не пустой)" data-translate-placeholder="Логин (любой, не пустой)" autocomplete="username" required>
+                <input type="password" name="password" placeholder="Пароль (любой, не пустой)" data-translate-placeholder="Пароль (любой, не пустой)" autocomplete="new-password" required>
+                <p class="authError" id="authErrorRegister"></p>
+                <button type="submit" data-translate="Зарегистрироваться">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/send-form.js"></script>
+</body>
+
+</html>
